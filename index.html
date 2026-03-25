@@ -1,0 +1,718 @@
+import { useState, useEffect, useRef } from "react";
+
+const questions = [
+  // TAXONOMY & CLASSIFICATION
+  {
+    q: "What is the science of identifying, naming, and classifying organisms called?",
+    options: ["Taxonomy", "Ecology", "Genetics", "Microbiology"],
+    answer: 0,
+    category: "Taxonomy",
+  },
+  {
+    q: "Who developed the seven-level classification system still used today?",
+    options: ["Charles Darwin", "Carl Linnaeus", "Gregor Mendel", "Louis Pasteur"],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "Which mnemonic helps remember the order of classification levels?",
+    options: [
+      "King Philip Came Over For Good Soup",
+      "Keep Practicing Chemistry Or Fail Getting Smarter",
+      "Kings Play Chess On Fine Green Surfaces",
+      "Knowledge Produces Clarity Over Frequent Guided Study",
+    ],
+    answer: 0,
+    category: "Taxonomy",
+  },
+  {
+    q: "What is the BROADEST level of classification?",
+    options: ["Species", "Genus", "Kingdom", "Phylum"],
+    answer: 2,
+    category: "Taxonomy",
+  },
+  {
+    q: "What is the MOST SPECIFIC level of classification?",
+    options: ["Genus", "Family", "Order", "Species"],
+    answer: 3,
+    category: "Taxonomy",
+  },
+  {
+    q: "As you move DOWN the classification hierarchy, what happens to similarities between organisms?",
+    options: [
+      "Similarities decrease",
+      "Similarities increase",
+      "Similarities stay the same",
+      "There is no pattern",
+    ],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "Which phylum do animals with a backbone belong to?",
+    options: ["Arthropoda", "Mollusca", "Chordata", "Annelida"],
+    answer: 2,
+    category: "Taxonomy",
+  },
+  {
+    q: "The genus Panthera includes lions, tigers, and leopards. What does this tell us?",
+    options: [
+      "They are in the same species",
+      "They are very similar but distinct species",
+      "They can all interbreed",
+      "They all look the same",
+    ],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "What is binomial nomenclature?",
+    options: [
+      "A system using only one name for each organism",
+      "A two-word scientific naming system using Genus and species",
+      "A system that classifies organisms into two kingdoms",
+      "A system for counting organisms",
+    ],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "How should a scientific name be correctly written?",
+    options: [
+      "PANTHERA LEO",
+      "panthera leo",
+      "Panthera Leo",
+      "Panthera leo",
+    ],
+    answer: 3,
+    category: "Taxonomy",
+  },
+  {
+    q: "What is the scientific name of a lion?",
+    options: ["Leo panthera", "Panthera leo", "Felis leo", "Leo africanus"],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "Which classification level groups organisms that are in the same class but are even more similar?",
+    options: ["Family", "Order", "Genus", "Phylum"],
+    answer: 1,
+    category: "Taxonomy",
+  },
+  {
+    q: "The cat family (Felidae) is an example of which level of classification?",
+    options: ["Order", "Class", "Family", "Genus"],
+    answer: 2,
+    category: "Taxonomy",
+  },
+  {
+    q: "Carnivora (meat-eating mammals) is an example of which classification level?",
+    options: ["Family", "Class", "Order", "Genus"],
+    answer: 2,
+    category: "Taxonomy",
+  },
+  {
+    q: "Two organisms that can breed together and produce fertile offspring belong to the same...",
+    options: ["Genus", "Family", "Order", "Species"],
+    answer: 3,
+    category: "Taxonomy",
+  },
+
+  // FIVE KINGDOMS
+  {
+    q: "How many kingdoms are living things traditionally classified into?",
+    options: ["3", "4", "5", "6"],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which kingdom contains organisms with PROKARYOTIC cells?",
+    options: ["Protoctista", "Fungi", "Monera", "Plantae"],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which kingdoms contain organisms with EUKARYOTIC cells? (Select the best answer)",
+    options: [
+      "Monera only",
+      "Protoctista, Fungi, Plantae, and Animalia",
+      "Fungi and Animalia only",
+      "Bacteria and Archaea",
+    ],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Members of the Monera kingdom are:",
+    options: [
+      "Multicellular eukaryotes",
+      "Unicellular prokaryotes",
+      "Multicellular prokaryotes",
+      "Unicellular eukaryotes",
+    ],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which kingdom includes amoebae and algae?",
+    options: ["Monera", "Fungi", "Plantae", "Protoctista"],
+    answer: 3,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Protoctista organisms can be unicellular OR multicellular. If multicellular, they have...",
+    options: ["Tissues and organs", "No tissues", "A backbone", "Chloroplasts only"],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Fungi are described as heterotrophic decomposers. What does this mean?",
+    options: [
+      "They make their own food using sunlight",
+      "They get energy by breaking down dead organic matter",
+      "They are parasites that feed on living hosts",
+      "They obtain food by photosynthesis",
+    ],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which of the following is NOT an example of a fungus?",
+    options: ["Mould", "Mushroom", "Yeast", "Algae"],
+    answer: 3,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Plants are described as AUTOTROPHIC. What does this mean?",
+    options: [
+      "They eat other organisms",
+      "They make their own food",
+      "They decompose dead matter",
+      "They are parasites",
+    ],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which kingdom includes ferns and almond trees?",
+    options: ["Animalia", "Fungi", "Plantae", "Protoctista"],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Animals are described as HETEROTROPHIC. What does this mean?",
+    options: [
+      "They make their own food",
+      "They must consume other organisms for energy",
+      "They only eat plants",
+      "They get energy from sunlight",
+    ],
+    answer: 1,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "What is the key difference between the Plant kingdom and the Animal kingdom in terms of cellular organization?",
+    options: [
+      "Plants have prokaryotic cells; animals have eukaryotic cells",
+      "Both are the same",
+      "Plants are autotrophic; animals are heterotrophic",
+      "Plants have no cells; animals have cells",
+    ],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Which kingdom includes organisms that can be unicellular AND form colonies?",
+    options: ["Fungi", "Plantae", "Monera", "Animalia"],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+  {
+    q: "Jellyfish and squirrels both belong to which kingdom?",
+    options: ["Protoctista", "Fungi", "Animalia", "Plantae"],
+    answer: 2,
+    category: "Five Kingdoms",
+  },
+
+  // DOMAINS
+  {
+    q: "How many domains are in the modern 'tree of life'?",
+    options: ["2", "3", "5", "6"],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "What are the three domains of life?",
+    options: [
+      "Bacteria, Fungi, Plantae",
+      "Monera, Protista, Eukarya",
+      "Bacteria, Archaea, Eukarya",
+      "Prokaryota, Eukaryota, Viruses",
+    ],
+    answer: 2,
+    category: "Domains",
+  },
+  {
+    q: "Domains are placed at which level in the classification hierarchy?",
+    options: [
+      "Below kingdom",
+      "Above kingdom",
+      "Same level as kingdom",
+      "Between phylum and class",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "Until 1866, living things were divided into only two kingdoms. What were they?",
+    options: [
+      "Bacteria and Fungi",
+      "Animalia and Plantae",
+      "Monera and Protista",
+      "Prokaryota and Eukaryota",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "In 1938, prokaryotes were moved to which new kingdom?",
+    options: ["Protista", "Fungi", "Archaea", "Monera"],
+    answer: 3,
+    category: "Domains",
+  },
+  {
+    q: "In 1977, the kingdom Monera was split into which two groups?",
+    options: [
+      "Bacteria and Protista",
+      "Bacteria and Archaea",
+      "Bacteria and Fungi",
+      "Archaea and Eukarya",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "Domain Archaea is known for what unusual characteristic?",
+    options: [
+      "Living in extreme environments",
+      "Being the largest organisms on Earth",
+      "Being able to photosynthesize",
+      "Having the most complex cells",
+    ],
+    answer: 0,
+    category: "Domains",
+  },
+  {
+    q: "How were differences between Bacteria and Archaea first discovered?",
+    options: [
+      "By studying their DNA sequences",
+      "By studying their RNA",
+      "By examining their shapes under a microscope",
+      "By comparing their habitats",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "How does the cell wall of Archaea differ from Bacteria?",
+    options: [
+      "Archaea have no cell walls",
+      "Archaea cell walls are chemically different from bacteria",
+      "Archaea cell walls are thicker",
+      "Archaea cell walls are made of cellulose",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "Domain Bacteria is described as one of the largest groups on Earth. They are classified by shape, need for oxygen, and...",
+    options: [
+      "Their color",
+      "Their size",
+      "Diseases they cause",
+      "Their habitat",
+    ],
+    answer: 2,
+    category: "Domains",
+  },
+  {
+    q: "Which domain includes ALL eukaryotes?",
+    options: ["Bacteria", "Archaea", "Eukarya", "Monera"],
+    answer: 2,
+    category: "Domains",
+  },
+  {
+    q: "Which of the following kingdoms is NOT part of Domain Eukarya?",
+    options: ["Protista", "Archaea", "Plantae", "Animalia"],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "Why was the domain model introduced?",
+    options: [
+      "To simplify the tree of life",
+      "To more clearly show prokaryotic diversity",
+      "To replace the kingdom system",
+      "To separate plants and animals",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+  {
+    q: "When were fungi given their own separate kingdom?",
+    options: ["1866", "1938", "1959", "1977"],
+    answer: 2,
+    category: "Domains",
+  },
+  {
+    q: "Which statement best describes the tree of life?",
+    options: [
+      "It is a fixed, unchanging diagram",
+      "It shows our current understanding and can change with new discoveries",
+      "It was completed by Carl Linnaeus",
+      "It only shows animal relationships",
+    ],
+    answer: 1,
+    category: "Domains",
+  },
+];
+
+const COLORS = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12"];
+const ICONS = ["🔶", "🔵", "🟢", "🟡"];
+const LABELS = ["A", "B", "C", "D"];
+
+const CATEGORY_COLORS = {
+  "Taxonomy": "#8e44ad",
+  "Five Kingdoms": "#16a085",
+  "Domains": "#2980b9",
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export default function KahootGame() {
+  const [gameState, setGameState] = useState("start"); // start, question, reveal, end
+  const [shuffled, setShuffled] = useState([]);
+  const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(20);
+  const [results, setResults] = useState([]); // per-question result
+  const timerRef = useRef(null);
+
+  const q = shuffled[current];
+
+  useEffect(() => {
+    if (gameState === "question") {
+      setTimeLeft(20);
+      timerRef.current = setInterval(() => {
+        setTimeLeft((t) => {
+          if (t <= 1) {
+            clearInterval(timerRef.current);
+            handleTimeout();
+            return 0;
+          }
+          return t - 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(timerRef.current);
+  }, [gameState, current]);
+
+  function handleTimeout() {
+    clearInterval(timerRef.current);
+    if (selected === null) {
+      setSelected(-1); // no answer
+      setStreak(0);
+      setResults((r) => [...r, false]);
+      setGameState("reveal");
+    }
+  }
+
+  function startGame() {
+    const s = shuffle(questions);
+    setShuffled(s);
+    setCurrent(0);
+    setScore(0);
+    setStreak(0);
+    setBestStreak(0);
+    setSelected(null);
+    setResults([]);
+    setGameState("question");
+  }
+
+  function handleAnswer(idx) {
+    if (selected !== null) return;
+    clearInterval(timerRef.current);
+    setSelected(idx);
+    const correct = idx === q.answer;
+    const bonus = Math.round((timeLeft / 20) * 500);
+    const points = correct ? 500 + bonus + streak * 50 : 0;
+    if (correct) {
+      setScore((s) => s + points);
+      const newStreak = streak + 1;
+      setStreak(newStreak);
+      setBestStreak((b) => Math.max(b, newStreak));
+    } else {
+      setStreak(0);
+    }
+    setResults((r) => [...r, correct]);
+    setGameState("reveal");
+  }
+
+  function nextQuestion() {
+    if (current + 1 >= shuffled.length) {
+      setGameState("end");
+    } else {
+      setCurrent((c) => c + 1);
+      setSelected(null);
+      setGameState("question");
+    }
+  }
+
+  const correctCount = results.filter(Boolean).length;
+  const pct = shuffled.length > 0 ? Math.round((correctCount / shuffled.length) * 100) : 0;
+
+  function getFeedback() {
+    if (pct >= 90) return { msg: "🏆 Biology Master!", color: "#f1c40f" };
+    if (pct >= 75) return { msg: "🎉 Great Work!", color: "#2ecc71" };
+    if (pct >= 60) return { msg: "👍 Good Effort!", color: "#3498db" };
+    if (pct >= 40) return { msg: "📚 Keep Studying!", color: "#e67e22" };
+    return { msg: "🔬 Time to Review!", color: "#e74c3c" };
+  }
+
+  // START SCREEN
+  if (gameState === "start") {
+    return (
+      <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "'Segoe UI', sans-serif", padding: 20 }}>
+        <div style={{ fontSize: 60, marginBottom: 10 }}>🔬</div>
+        <h1 style={{ color: "#fff", fontSize: 36, fontWeight: 900, textAlign: "center", margin: "0 0 8px", letterSpacing: 1 }}>Biology Kahoot!</h1>
+        <p style={{ color: "#a0c4ff", fontSize: 18, textAlign: "center", marginBottom: 6 }}>Taxonomy · Five Kingdoms · Domains</p>
+        <div style={{ display: "flex", gap: 12, margin: "16px 0 24px", flexWrap: "wrap", justifyContent: "center" }}>
+          {Object.entries(CATEGORY_COLORS).map(([cat, col]) => (
+            <span key={cat} style={{ background: col, color: "#fff", padding: "4px 14px", borderRadius: 20, fontSize: 13, fontWeight: 700 }}>{cat}</span>
+          ))}
+        </div>
+        <div style={{ background: "rgba(255,255,255,0.1)", borderRadius: 16, padding: "16px 28px", marginBottom: 28, textAlign: "center" }}>
+          <div style={{ color: "#fff", fontSize: 16, fontWeight: 700 }}>📋 {questions.length} Questions</div>
+          <div style={{ color: "#a0c4ff", fontSize: 14, marginTop: 4 }}>⏱️ 20 seconds per question · Medium difficulty</div>
+          <div style={{ color: "#a0c4ff", fontSize: 14, marginTop: 2 }}>⚡ Answer fast for bonus points + streaks!</div>
+        </div>
+        <button onClick={startGame} style={{ background: "linear-gradient(135deg, #6c63ff, #a259ff)", color: "#fff", border: "none", borderRadius: 30, padding: "16px 48px", fontSize: 22, fontWeight: 900, cursor: "pointer", boxShadow: "0 8px 24px rgba(108,99,255,0.5)", letterSpacing: 1 }}>
+          START GAME 🚀
+        </button>
+      </div>
+    );
+  }
+
+  // END SCREEN
+  if (gameState === "end") {
+    const fb = getFeedback();
+    return (
+      <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "'Segoe UI', sans-serif", padding: 20 }}>
+        <div style={{ fontSize: 64 }}>{fb.msg.split(" ")[0]}</div>
+        <h1 style={{ color: "#fff", fontSize: 32, fontWeight: 900, margin: "8px 0 4px" }}>{fb.msg.slice(2)}</h1>
+        <div style={{ background: "rgba(255,255,255,0.12)", borderRadius: 20, padding: "24px 36px", margin: "20px 0", textAlign: "center", maxWidth: 380, width: "100%" }}>
+          <div style={{ color: fb.color, fontSize: 52, fontWeight: 900 }}>{score.toLocaleString()}</div>
+          <div style={{ color: "#a0c4ff", fontSize: 16 }}>Total Points</div>
+          <div style={{ display: "flex", justifyContent: "space-around", marginTop: 20, gap: 12 }}>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ color: "#2ecc71", fontSize: 28, fontWeight: 800 }}>{correctCount}</div>
+              <div style={{ color: "#a0c4ff", fontSize: 13 }}>Correct</div>
+            </div>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ color: "#e74c3c", fontSize: 28, fontWeight: 800 }}>{shuffled.length - correctCount}</div>
+              <div style={{ color: "#a0c4ff", fontSize: 13 }}>Incorrect</div>
+            </div>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ color: "#f39c12", fontSize: 28, fontWeight: 800 }}>{pct}%</div>
+              <div style={{ color: "#a0c4ff", fontSize: 13 }}>Accuracy</div>
+            </div>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ color: "#a259ff", fontSize: 28, fontWeight: 800 }}>{bestStreak}🔥</div>
+              <div style={{ color: "#a0c4ff", fontSize: 13 }}>Best Streak</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Score breakdown by category */}
+        <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 16, padding: "16px 24px", marginBottom: 24, width: "100%", maxWidth: 380 }}>
+          <div style={{ color: "#fff", fontWeight: 700, marginBottom: 10, fontSize: 15 }}>📊 Results by Category</div>
+          {Object.keys(CATEGORY_COLORS).map((cat) => {
+            const catQs = shuffled.map((q, i) => ({ q, correct: results[i] })).filter(({ q }) => q.category === cat);
+            const catCorrect = catQs.filter(({ correct }) => correct).length;
+            const catTotal = catQs.length;
+            const catPct = catTotal > 0 ? Math.round((catCorrect / catTotal) * 100) : 0;
+            return (
+              <div key={cat} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                <span style={{ background: CATEGORY_COLORS[cat], color: "#fff", padding: "2px 10px", borderRadius: 12, fontSize: 12, fontWeight: 700, minWidth: 100 }}>{cat}</span>
+                <div style={{ flex: 1, background: "rgba(255,255,255,0.1)", borderRadius: 8, height: 12, overflow: "hidden" }}>
+                  <div style={{ width: `${catPct}%`, background: CATEGORY_COLORS[cat], height: "100%", borderRadius: 8 }} />
+                </div>
+                <span style={{ color: "#fff", fontSize: 13, minWidth: 40 }}>{catCorrect}/{catTotal}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <button onClick={startGame} style={{ background: "linear-gradient(135deg, #6c63ff, #a259ff)", color: "#fff", border: "none", borderRadius: 30, padding: "14px 40px", fontSize: 18, fontWeight: 900, cursor: "pointer", marginBottom: 12 }}>
+          Play Again 🔄
+        </button>
+      </div>
+    );
+  }
+
+  // QUESTION SCREEN
+  if (gameState === "question" && q) {
+    const timerPct = (timeLeft / 20) * 100;
+    const timerColor = timeLeft > 10 ? "#2ecc71" : timeLeft > 5 ? "#f39c12" : "#e74c3c";
+
+    return (
+      <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)", display: "flex", flexDirection: "column", fontFamily: "'Segoe UI', sans-serif", padding: "16px" }}>
+        {/* Header */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+          <div style={{ color: "#a0c4ff", fontSize: 14, fontWeight: 700 }}>
+            {current + 1} / {shuffled.length}
+          </div>
+          <span style={{ background: CATEGORY_COLORS[q.category] || "#555", color: "#fff", padding: "3px 12px", borderRadius: 12, fontSize: 12, fontWeight: 700 }}>{q.category}</span>
+          <div style={{ color: "#f1c40f", fontWeight: 800, fontSize: 15 }}>⭐ {score.toLocaleString()}</div>
+        </div>
+
+        {/* Timer bar */}
+        <div style={{ background: "rgba(255,255,255,0.1)", borderRadius: 8, height: 10, marginBottom: 14, overflow: "hidden" }}>
+          <div style={{ width: `${timerPct}%`, background: timerColor, height: "100%", borderRadius: 8, transition: "width 1s linear, background 0.5s" }} />
+        </div>
+        <div style={{ textAlign: "center", color: timerColor, fontWeight: 900, fontSize: 22, marginBottom: 8 }}>{timeLeft}s</div>
+
+        {/* Streak */}
+        {streak >= 2 && (
+          <div style={{ textAlign: "center", color: "#f39c12", fontSize: 14, fontWeight: 700, marginBottom: 8 }}>🔥 {streak} streak! +{streak * 50} bonus</div>
+        )}
+
+        {/* Question */}
+        <div style={{ background: "rgba(255,255,255,0.1)", borderRadius: 16, padding: "20px 18px", marginBottom: 20, textAlign: "center" }}>
+          <div style={{ color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1.4 }}>{q.q}</div>
+        </div>
+
+        {/* Answer options */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, flex: 1 }}>
+          {q.options.map((opt, i) => (
+            <button
+              key={i}
+              onClick={() => handleAnswer(i)}
+              style={{
+                background: COLORS[i],
+                color: "#fff",
+                border: "none",
+                borderRadius: 14,
+                padding: "18px 12px",
+                fontSize: 15,
+                fontWeight: 700,
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                textAlign: "left",
+                lineHeight: 1.3,
+                boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+                opacity: 1,
+                transform: "scale(1)",
+                transition: "transform 0.1s",
+              }}
+              onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.97)")}
+              onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}
+            >
+              <span style={{ fontSize: 20, flexShrink: 0 }}>{ICONS[i]}</span>
+              <span>{opt}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // REVEAL SCREEN
+  if (gameState === "reveal" && q) {
+    const isCorrect = selected === q.answer;
+    const noAnswer = selected === -1;
+
+    return (
+      <div style={{ minHeight: "100vh", background: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)", display: "flex", flexDirection: "column", fontFamily: "'Segoe UI', sans-serif", padding: "16px" }}>
+        {/* Header */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <div style={{ color: "#a0c4ff", fontSize: 14, fontWeight: 700 }}>{current + 1} / {shuffled.length}</div>
+          <span style={{ background: CATEGORY_COLORS[q.category] || "#555", color: "#fff", padding: "3px 12px", borderRadius: 12, fontSize: 12, fontWeight: 700 }}>{q.category}</span>
+          <div style={{ color: "#f1c40f", fontWeight: 800, fontSize: 15 }}>⭐ {score.toLocaleString()}</div>
+        </div>
+
+        {/* Result banner */}
+        <div style={{ background: noAnswer ? "#7f8c8d" : isCorrect ? "#27ae60" : "#c0392b", borderRadius: 16, padding: "16px", textAlign: "center", marginBottom: 16 }}>
+          <div style={{ fontSize: 36 }}>{noAnswer ? "⏰" : isCorrect ? "✅" : "❌"}</div>
+          <div style={{ color: "#fff", fontSize: 20, fontWeight: 900 }}>
+            {noAnswer ? "Time's Up!" : isCorrect ? "Correct!" : "Wrong!"}
+          </div>
+          {isCorrect && streak > 1 && <div style={{ color: "#f1c40f", fontSize: 14 }}>🔥 {streak} streak!</div>}
+        </div>
+
+        {/* Question recap */}
+        <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 14, padding: "14px", marginBottom: 14 }}>
+          <div style={{ color: "#a0c4ff", fontSize: 13, marginBottom: 6 }}>Question:</div>
+          <div style={{ color: "#fff", fontSize: 15, fontWeight: 700 }}>{q.q}</div>
+        </div>
+
+        {/* All options with correct highlighted */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
+          {q.options.map((opt, i) => {
+            const isAns = i === q.answer;
+            const wasSelected = i === selected;
+            let bg = "rgba(255,255,255,0.08)";
+            let border = "2px solid transparent";
+            if (isAns) { bg = "rgba(39,174,96,0.3)"; border = "2px solid #27ae60"; }
+            else if (wasSelected && !isAns) { bg = "rgba(192,57,43,0.3)"; border = "2px solid #c0392b"; }
+            return (
+              <div key={i} style={{ background: bg, border, borderRadius: 12, padding: "12px 10px", display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 18 }}>{ICONS[i]}</span>
+                <span style={{ color: "#fff", fontSize: 14, fontWeight: isAns ? 800 : 600, flex: 1 }}>{opt}</span>
+                {isAns && <span style={{ color: "#2ecc71", fontSize: 18 }}>✓</span>}
+                {wasSelected && !isAns && <span style={{ color: "#e74c3c", fontSize: 18 }}>✗</span>}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Progress */}
+        <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 12, padding: "10px 14px", marginBottom: 16, display: "flex", justifyContent: "space-around" }}>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ color: "#2ecc71", fontWeight: 800, fontSize: 18 }}>{results.filter(Boolean).length}</div>
+            <div style={{ color: "#a0c4ff", fontSize: 12 }}>Correct</div>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ color: "#e74c3c", fontWeight: 800, fontSize: 18 }}>{results.filter(x => !x).length}</div>
+            <div style={{ color: "#a0c4ff", fontSize: 12 }}>Wrong</div>
+          </div>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ color: "#a259ff", fontWeight: 800, fontSize: 18 }}>{shuffled.length - current - 1}</div>
+            <div style={{ color: "#a0c4ff", fontSize: 12 }}>Remaining</div>
+          </div>
+        </div>
+
+        <button
+          onClick={nextQuestion}
+          style={{ background: "linear-gradient(135deg, #6c63ff, #a259ff)", color: "#fff", border: "none", borderRadius: 30, padding: "16px", fontSize: 18, fontWeight: 900, cursor: "pointer", marginTop: "auto" }}
+        >
+          {current + 1 >= shuffled.length ? "See Results 🏁" : "Next Question →"}
+        </button>
+      </div>
+    );
+  }
+
+  return null;
+}
